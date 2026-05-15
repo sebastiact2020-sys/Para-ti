@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Estrella</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;padding:0;
+background:radial-gradient(circle at center,#06201a 0%,#020617 100%);
+overflow:hidden;
+font-family:'Cormorant Garamond',serif;
+height:100vh;
+}
+.tree-container{position:absolute;bottom:0;display:flex;align-items:flex-end;z-index:5;}
+.pine{
+position:relative;width:0;height:0;
+border-left:45px solid transparent;
+border-right:45px solid transparent;
+border-bottom:70px solid #041c14;
+margin-bottom:-25px;
+}
+.pine::before{
+content:'';position:absolute;bottom:-35px;left:-35px;
+border-left:35px solid transparent;
+border-right:35px solid transparent;
+border-bottom:55px solid #041c14;
+}
+.pine::after{
+content:'';position:absolute;bottom:-65px;left:-25px;
+border-left:25px solid transparent;
+border-right:25px solid transparent;
+border-bottom:45px solid #041c14;
+}
+@keyframes bloom{
+0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) translateY(0) scale(0);}
+100%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y)) scale(1);}
+}
+@keyframes grow{from{height:0;}to{height:220px;}}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg);}50%{transform:rotate(1.5deg);}}
+.petal{position:absolute;border-radius:50% 50% 45% 45%;transform-origin:center;opacity:0;}
+.paper{
+background:#fdf6e3;padding:2.5rem;border-radius:1rem;
+width:92%;max-width:550px;
+box-shadow:0 0 100px rgba(0,0,0,.9), inset 0 0 60px #d4c197;
+max-height:85vh;overflow-y:auto;text-align:center;z-index:60;
+}
+#btn-abrir{
+display:none;position:absolute;top:40px;left:50%;
+transform:translateX(-50%);
+background:rgba(255,255,255,.08);
+color:white;padding:12px 30px;border-radius:50px;
+border:1px solid rgba(255,255,255,.3);
+cursor:pointer;
+}
+</style>
+</head>
+
+<body class="flex items-center justify-center">
+
+<div id="stars" class="absolute inset-0"></div>
+
+<div class="absolute inset-0 pointer-events-none overflow-hidden">
+<div class="tree-container" style="left:-15px;transform:scale(3)"><div class="pine"></div></div>
+<div class="tree-container" style="right:-15px;transform:scale(2.8)"><div class="pine"></div></div>
+</div>
+
+<div class="relative w-[300px] h-[400px] flex justify-center items-end" style="animation:sway 6s infinite ease-in-out;">
+<div class="w-2 bg-gradient-to-t from-black to-green-900 rounded-full" style="animation:grow 3.5s forwards;"></div>
+<div id="flower-head" class="absolute bottom-[220px]"></div>
+</div>
+
+<button id="btn-abrir" onclick="toggleLetter()">LEER CARTA</button>
+
+<div id="overlay" class="fixed inset-0 bg-black/90 hidden z-50 flex items-center justify-center p-4">
+<div class="paper">
+<h2 class="text-3xl font-bold mb-5">Querida flor, vida mía</h2>
+<p class="text-lg leading-relaxed">
+Fuiste la flor más linda de este mundo,<br><br>
+llegaste en invierno sin avisar,<br><br>
+a protegerme del frío más profundo:<br><br>
+el frío de la soledad.
+</p>
+
+<button onclick="toggleLetter()" class="mt-6 text-sm">Cerrar</button>
+</div>
+</div>
+
+<script>
+const head=document.getElementById('flower-head');
+
+const layers=[
+{count:10,w:'90px',h:'140px',y:'-70px',grad:'#ffffff,#3b82f6,#1e3a8a',delay:1.5},
+{count:8,w:'70px',h:'110px',y:'-50px',grad:'#94a3b8,#1d4ed8,#0f172a',delay:2.8}
+];
+
+layers.forEach(layer=>{
+for(let i=0;i<layer.count;i++){
+const p=document.createElement('div');
+p.className='petal';
+p.style.width=layer.w;
+p.style.height=layer.h;
+p.style.background=`radial-gradient(circle at 50% 25%,${layer.grad})`;
+
+let angle=(360/layer.count)*i;
+p.style.setProperty('--r',angle+'deg');
+p.style.setProperty('--y',layer.y);
+p.style.animation=`bloom 3s forwards ${layer.delay+(i*.12)}s`;
+head.appendChild(p);
+}
+});
+
+const center=document.createElement('div');
+center.style.cssText="position:absolute;width:48px;height:48px;background:radial-gradient(circle,#fef08a,#ca8a04,#78350f);border-radius:50%;z-index:20;transform:translate(-50%,-50%)";
+head.appendChild(center);
+
+for(let i=0;i<120;i++){
+let s=document.createElement("div");
+let size=Math.random()*2+1;
+s.style.cssText=`position:absolute;background:white;border-radius:50%;
+width:${size}px;height:${size}px;top:${Math.random()*100}%;
+left:${Math.random()*100}%;opacity:${Math.random()}`;
+stars.appendChild(s);
+}
+
+setTimeout(()=>{
+document.getElementById('btn-abrir').style.display='block';
+},7000);
+
+function toggleLetter(){
+document.getElementById('overlay').classList.toggle('hidden');
+}
+</script>
+
+</body>
+</html>
